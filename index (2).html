@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6fa">
+<title>For Nida — A New Year Note</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--ink:#fff8f5;--muted:#d7c7d5;--rose:#ffb6cb;--gold:#f5d9a5;--night:#160f28}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% -10%,#60405d 0%,#30203f 34%,#160f28 72%,#0c0b1a 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 42% 31%,#ffe1ec 98%,transparent),radial-gradient(1px 1px at 91% 44%,#fff 98%,transparent),radial-gradient(1px 1px at 17% 68%,#fff 98%,transparent),radial-gradient(2px 2px at 63% 81%,#fff 98%,transparent),radial-gradient(1px 1px at 30% 90%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 91%,#fff 98%,transparent)}
+#sky,.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #fff;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+.float{position:absolute;bottom:-50px;opacity:0;color:#ffc3d5;animation:rise linear infinite;text-shadow:0 0 14px #ff8db7}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.7}85%{opacity:.55}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.shell{width:min(760px,calc(100% - 28px));min-height:100svh;margin:auto;display:flex;align-items:center;justify-content:center;padding:30px 0 40px;position:relative}
+.card{width:100%;position:relative;text-align:center;padding:clamp(25px,6vw,58px) clamp(18px,6vw,58px);border:1px solid #ffffff25;border-radius:30px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 28px 100px #0008,inset 0 1px #ffffff22;backdrop-filter:blur(16px);overflow:hidden}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #f4c9d51c;border-radius:23px;pointer-events:none}
+.topline{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);position:relative}
+.moon{font-size:45px;margin:16px 0 12px;filter:drop-shadow(0 0 20px #ffd9a8aa);animation:moonfloat 4s ease-in-out infinite}
+@keyframes moonfloat{50%{transform:translateY(-7px) rotate(-5deg)}}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(39px,9vw,72px);line-height:1.03;margin:8px 0;color:#fff5f2}
+h1 em{display:block;color:var(--rose);font-weight:500}
+h2{font-size:clamp(32px,7vw,49px);line-height:1.12;margin:12px 0 20px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#e8c6d2;margin-bottom:12px}
+.intro{max-width:540px;margin:20px auto 26px;color:#e5d8e3;font-size:clamp(14px,3.6vw,16px);line-height:1.9}
+.sparkle{color:var(--gold)}
+.btn{border:1px solid #ffe2c4aa;background:linear-gradient(120deg,#ffe0b2,#f6afc5);color:#372238;border-radius:999px;padding:14px 23px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.07em;cursor:pointer;box-shadow:0 8px 30px #f4abc744;transition:.25s;position:relative;z-index:2}
+.btn:hover{transform:translateY(-3px);box-shadow:0 13px 36px #f4abc766}
+.btn:active{transform:scale(.97)}
+.nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:26px;position:relative;z-index:2}
+.nav .btn{padding:12px 19px}
+.btn.ghost{background:#ffffff0d;border-color:#ffffff35;color:#fff1f3;box-shadow:none}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:23px}
+.dot{width:7px;height:7px;border-radius:99px;background:#ffffff45;transition:.3s}
+.dot.active{width:23px;background:var(--rose);box-shadow:0 0 12px #ff9dbd}
+.slide{display:none;position:relative;z-index:1;animation:slideIn .65s cubic-bezier(.2,.75,.2,1) both}
+.slide.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.letter{max-width:570px;margin:0 auto;text-align:left;padding:clamp(19px,4vw,30px);border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(145deg,#fff8f2,#f8e9ef);color:#50394b;box-shadow:0 15px 50px #0003}
+.letter p{font:clamp(15px,3.6vw,17px)/1.9 'Playfair Display',Georgia,serif;margin:0 0 14px}
+.letter p:last-child{margin-bottom:0}
+.note-stack{max-width:570px;margin:0 auto;display:grid;gap:13px;text-align:left}
+.note{padding:19px 21px;border:1px solid #ffffff28;border-radius:17px;background:linear-gradient(145deg,#fff9f4,#f7e8ef);color:#50394b;box-shadow:0 10px 30px #0002;animation:noteIn .55s ease both}
+.note:nth-child(2){animation-delay:.08s}.note:nth-child(3){animation-delay:.16s}.note:nth-child(4){animation-delay:.24s}
+.note p{font:clamp(15px,3.6vw,17px)/1.85 'Playfair Display',Georgia,serif;margin:0}
+@keyframes noteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cat-break{display:flex;align-items:center;justify-content:center;gap:12px;min-height:65px;color:#ffd4e1;font-size:13px;letter-spacing:.04em}
+.cat{font-size:35px;display:inline-block;filter:drop-shadow(0 5px 12px #ff9db766);animation:catHop 1.8s ease-in-out infinite}
+.cat:nth-child(3){animation-delay:.25s}
+@keyframes catHop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.cat-caption{font:italic 13px 'Playfair Display',serif;color:#f4c7d7}
+.letter .salute{font:600 10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a36d85;margin-bottom:16px}
+.heartline{font-size:23px;color:#d7799c;text-align:center;margin:18px 0 0;letter-spacing:.35em}
+.signature{font-style:italic;color:#a34f77}
+.quote{font:italic clamp(17px,4vw,20px)/1.8 'Playfair Display',Georgia,serif;color:#f9dce6;max-width:510px;margin:18px auto}
+.endtitle{font-size:clamp(39px,9vw,62px);color:var(--rose);font-family:'Playfair Display',serif;font-style:italic;margin:18px 0}
+.footer{font-size:10px;letter-spacing:.18em;color:#b9a8ba;margin-top:25px}
+.music{position:fixed;top:14px;right:14px;z-index:5;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:99px;padding:10px 13px;font:11px 'DM Sans',sans-serif;backdrop-filter:blur(10px);cursor:pointer}
+.music span{color:var(--gold)}
+.confetti{position:fixed;pointer-events:none;z-index:10;font-size:18px;animation:pop 1.5s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(160deg) scale(1.2)}}
+
+:root{--ink:#4a3048;--muted:#806579;--rose:#c94f7c;--gold:#a8662a}
+body{background:linear-gradient(170deg,#fff6fa,#fdeef6 40%,#f1edff 75%,#eaf7ff)}
+body:before{display:none}
+.star{background:#f7b3cd;box-shadow:0 0 10px 3px #ffd3e4}.float{color:#e8799f;text-shadow:none}
+.card{background:#ffffffb8;border-color:#f3cadb;box-shadow:0 24px 70px #c77da033}
+h1,.quote{color:var(--ink)}.intro,.kicker,.footer,.cat-caption,.cat-break{color:var(--muted)}
+.note{border-color:#f3d3e0}.dot{background:#e5c3d3}
+.btn.ghost,.music{background:#fff;border-color:#e8b8cc;color:var(--ink)}
+.party{position:fixed;z-index:20;pointer-events:none;animation:var(--a) var(--d) ease-in-out forwards;opacity:0}
+@keyframes up{0%{transform:translateY(0);opacity:0}10%,80%{opacity:1}100%{transform:translate(40px,-118vh) rotate(20deg);opacity:0}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%,80%{opacity:1}100%{transform:translate(-40px,118vh) rotate(360deg);opacity:0}}
+@keyframes run{0%{transform:translateX(0);opacity:1}25%,75%{transform:translate(32vw,-28px) rotate(8deg);opacity:1}50%{transform:translateX(65vw) rotate(-8deg);opacity:1}100%{transform:translateX(130vw);opacity:1}}
+@keyframes bloom{0%{transform:scale(0) rotate(-90deg);opacity:0}30%,75%{transform:scale(1.4);opacity:1}100%{transform:scale(.2) rotate(90deg);opacity:0}}
+@media(max-width:430px){.card{border-radius:24px}.nav{gap:8px}.btn{padding:13px 18px}.nav .btn{padding:11px 15px}.music{top:9px;right:9px}}
+@media(prefers-reduced-motion:reduce){.party{display:none}*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div><div class="floaties" id="floaties" aria-hidden="true"></div>
+<button class="music" id="musicBtn" type="button" aria-label="Toggle gentle background music">♫ <span>Music: off</span></button>
+<main class="shell"><section class="card" aria-live="polite">
+  <div class="slide active" data-slide="0">
+    <div class="topline">✦ a little new year wish ✦</div><div class="moon">☾</div>
+    <div class="kicker">To Nida, my little chirkut</div>
+    <h1>Wishing you<br><em>a beautiful 2027</em></h1>
+    <p class="intro">Before the calendar turns a new page, I wanted to leave a few words for you. Not a grand speech — just a little something honest, from the heart.</p>
+    <button class="btn next" type="button">A note for you&nbsp; ♡</button>
+    <div class="footer">MADE WITH WARM THOUGHTS & A LITTLE STARDUST</div>
+  </div>
+  <div class="slide" data-slide="1"><div class="kicker">a few words i owe you</div><h2>I’m truly sorry, Nida.</h2><div class="note-stack"><div class="note"><p><b>Dear chirkut,</b><br>I know there may have been moments when my words or actions hurt you. And Nida, I’m genuinely sorry for every one of them.</p></div><div class="note"><p>Sorry bolna chhota sa word hai, par iske peeche jo feeling hai na, woh bilkul chhoti nahi hai.</p></div><div class="cat-break"><span class="cat">🐱</span><span class="cat-caption">a tiny pause, with a little hug</span><span class="cat">🐾</span></div><div class="note"><p>I regret the times I made you feel upset, unheard, or anything less than valued. Tum usse kahin zyada care deserve karti thi.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Aage padho ♡</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="2"><div class="kicker">no excuses</div><h2>Galti meri thi.</h2><div class="note-stack"><div class="note"><p>I can’t go back and change those moments, aur main koi bahana bhi nahi banana chahta. I can only own where I fell short.</p></div><div class="note"><p>Kabhi kabhi hum sochte hain ki saamne wala samajh jayega. Par har baat bina bole samjhi nahi jaati, aur har chot dikhti bhi nahi.</p></div><div class="cat-break"><span class="cat">😿</span><span class="cat-caption">I really do mean this</span><span class="cat">♡</span></div><div class="note"><p>You never deserved to have your feelings taken lightly. Tumhari har feeling matter karti thi, chahe main tab samajh paaya ya nahi.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Ek aur baat ✧</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="3"><div class="kicker">no pressure at all</div><h2>Koi shart nahi.</h2><div class="note-stack"><div class="note"><p>This apology comes without any expectation. Jawab dena zaroori nahi, maaf karne ki jaldi bhi nahi.</p></div><div class="note"><p>Bas dil mein tha ki yeh baat ek baar theek se, saaf saaf keh doon. Baaki tumhara dil, tumhara time.</p></div><div class="cat-break"><span class="cat">🐰</span><span class="cat-caption">dheere dheere, no hurry</span><span class="cat">🌷</span></div><div class="note"><p>I hope, with time, whatever felt heavy becomes light. Aur tumhari neend, tumhari hasi, sab sukoon waali ho.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Next page 🌸</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="4"><div class="kicker">about the little things</div><h2>Chhoti chhoti baatein.</h2><div class="note-stack"><div class="note"><p>Funny na, bade moments se zyada chhoti cheezein yaad reh jaati hain. A random laugh, ek bewajah si baat, ek normal sa din jo baad mein special lagne lagta hai.</p></div><div class="note"><p>Thank you for those. Jo bhi pal acche the, woh sach mein acche the, and I’ll always be grateful.</p></div><div class="cat-break"><span class="cat">🧸</span><span class="cat-caption">kuch yaadein soft si</span><span class="cat">💌</span></div><div class="note"><p>Some memories don’t ask for anything. Woh bas chupchaap saath rehti hain, aur kabhi kabhi muskura deti hain.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Aur bhi hai ♡</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="5"><div class="kicker">just so you know</div><h2>Tum kaafi ho.</h2><div class="note-stack"><div class="note"><p>Agar kabhi khud pe doubt ho, toh yaad rakhna: you are enough, bina kisi ko kuch prove kiye.</p></div><div class="note"><p>Your softness is not a weakness. Itna mehsoos karna bhi ek khoobsurat baat hai.</p></div><div class="cat-break"><span class="cat">🦋</span><span class="cat-caption">udti raho</span><span class="cat">✨</span></div><div class="note"><p>On the days that feel too long, khud ke saath thoda pyaar se pesh aana. Har din perfect hona zaroori nahi hai.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Aage chalein 🦋</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="6"><div class="kicker">my wishes for 2027</div><h2>Meri duaayein.</h2><div class="note-stack"><div class="note"><p>I wish you mornings that feel fresh, chai ya coffee jo bilkul perfect bane, aur plans jo sach mein poore hon.</p></div><div class="note"><p>Jo sapne tumne chupke se dekhe hain, I hope unmein se kai is saal tumhare darwaze pe knock karein.</p></div><div class="cat-break"><span class="cat">🐥</span><span class="cat-caption">ek dua, ek smile</span><span class="cat">🌼</span></div><div class="note"><p>And I wish you people jo tumhe dhyaan se sunein, samjhein, aur tumhari value pehle din se jaanein.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Thoda aur ✨</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="7"><div class="kicker">on hard days</div><h2>Jab mann bhaari ho.</h2><div class="note-stack"><div class="note"><p>Kabhi udaasi aaye toh usse chhupana zaroori nahi. Ro lena, so jaana, phir dheere se uthna. That’s brave too.</p></div><div class="note"><p>Apne logon ke paas jaana. You don’t have to carry everything alone.</p></div><div class="cat-break"><span class="cat">🐻</span><span class="cat-caption">a warm little hug</span><span class="cat">☁️</span></div><div class="note"><p>Storms aate hain, par tumhare andar jo roshni hai na, woh itni aasaani se bujhne wali nahi.</p></div></div><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn next" type="button">Last page 💗</button></div><div class="dots"></div></div>
+<div class="slide" data-slide="8"><div class="kicker">and before i go...</div><h2>Keep being you.</h2><div class="note-stack"><div class="note"><p>Anyways, Nida, stay happy forever. Keep that beautiful spark, apni woh charming si vibe, aur woh chhoti cheezein jo tumhe <em>tum</em> banati hain.</p></div><div class="note"><p>I hope life keeps giving you reasons to laugh until your cheeks hurt. Itna hasso ki purani thakaan bhool jao.</p></div><div class="cat-break"><span class="cat">😺</span><span class="cat-caption">keep smiling, chirkut</span><span class="cat">💗</span></div><div class="note"><p>Thank you for the memories and the smiles. Aage zindagi jahan bhi le jaaye, meri taraf se tumhare liye hamesha achhi dua hi niklegi.</p></div><div class="note"><p>Take care of yourself, keep shining, aur kabhi mat sochna ki tum khushi kam deserve karti ho.<br><em class="signature">With sincere wishes, and a little smile for my chirkut. ♡</em></p></div></div><div class="endtitle">Happy New Year, Nida!</div><div class="quote">May 2027 be gentle with your heart and full of beautiful surprises.</div><button class="btn" id="celebrate" type="button">Ek cute sa surprise 🎀</button><div class="nav"><button class="btn ghost prev" type="button">Back</button><button class="btn ghost" id="again" type="button">Read again</button></div><div class="dots"></div></div>
+</section></main>
+<script>
+const sky=document.getElementById('sky'),floaties=document.getElementById('floaties');
+for(let i=0;i<65;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(2+Math.random()*3)+'s';sky.appendChild(s)}
+const symbols=['♡','✧','✦','♥','⋆'];for(let i=0;i<17;i++){let f=document.createElement('span');f.className='float';f.textContent=symbols[i%symbols.length];f.style.left=Math.random()*100+'%';f.style.fontSize=(12+Math.random()*18)+'px';f.style.animationDuration=(12+Math.random()*16)+'s';f.style.animationDelay=(-Math.random()*25)+'s';floaties.appendChild(f)}
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));window.scrollTo({top:0,behavior:'smooth'});if(current===slides.length-1)burst(24);document.querySelectorAll('.dots').forEach(d=>d.innerHTML=slides.slice(1).map((_,i)=>'<i class="dot'+(i+1===current?' active':'')+'"></i>').join(''))}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+document.querySelectorAll('.prev').forEach(b=>b.addEventListener('click',()=>show(current-1)));
+function burst(count){for(let i=0;i<count;i++){let e=document.createElement('span');e.className='confetti';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=(45+Math.random()*10)+'vw';e.style.top=(42+Math.random()*12)+'vh';e.style.setProperty('--x',(Math.random()*440-220)+'px');e.style.setProperty('--y',(-80-Math.random()*360)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}}
+
+function wave(list,anim,count,delay){setTimeout(()=>{for(let i=0;i<count;i++){const e=document.createElement('span');e.className='party';e.textContent=list[i%list.length];const d=3+Math.random()*2,w=Math.random()*1.5;
+e.style.cssText=`--a:${anim};--d:${d}s;animation-delay:${w}s;font-size:${24+Math.random()*24}px;left:${anim==='run'?-15:Math.random()*92}vw;top:${anim==='up'?102:anim==='fall'?-10:anim==='run'?15+Math.random()*75:Math.random()*88}vh`;
+document.body.appendChild(e);setTimeout(()=>e.remove(),(d+w)*1000+100)}},delay)}
+document.getElementById('celebrate').addEventListener('click',()=>{burst(42);wave(['🎈','💗','💖'],'up',22,0);wave(['🌸','🌷','🎀','✨'],'fall',28,1500);wave(['🐱','🐰','🐥','🐻','🦋'],'run',10,3000);wave(['🌼','💐','⭐','🧁'],'bloom',24,4500)});
+document.getElementById('again').addEventListener('click',()=>show(0));
+
+// Original, gentle synthesized ambient music — no external track or copyrighted song.
+let audio=null,playing=false,notes=[261.63,329.63,392,493.88,392,329.63],noteIndex=0,timer=null;
+function startMusic(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audio=audio||new Ctx();audio.resume();playing=true;function ping(){if(!playing)return;let now=audio.currentTime;let osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+1.8);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+1.85);timer=setTimeout(ping,650)}ping()}
+function stopMusic(){playing=false;clearTimeout(timer)}
+const musicBtn=document.getElementById('musicBtn');musicBtn.addEventListener('click',()=>{if(!playing){startMusic();musicBtn.innerHTML='♫ <span>Music: on</span>'}else{stopMusic();musicBtn.innerHTML='♫ <span>Music: off</span>'}});
+</script>
+</body></html>
